@@ -61,6 +61,69 @@ td {
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
+.tab {
+  opacity: 0.6;
+}
+
+.tab.active {
+  opacity: 1;
+  font-weight: 600;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.status {
+  align-self: center;
+}
+
+.league-block {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.league-block table {
+  flex: 2;
+  min-width: 24rem;
+}
+
+.results {
+  flex: 1;
+  min-width: 18rem;
+  font-size: 0.85rem;
+}
+
+.results h4 {
+  margin: 0 0 0.4rem;
+}
+
+.result-line {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+
+.result-home {
+  text-align: right;
+}
+
+.result-score {
+  min-width: 3rem;
+  text-align: center;
+}
+
+.zone-down {
+  background: color-mix(in srgb, #c62828 12%, transparent);
+}
+
+.zone-up {
+  background: color-mix(in srgb, #2e7d32 12%, transparent);
+}
+
 .swatch {
   display: inline-block;
   width: 0.8em;

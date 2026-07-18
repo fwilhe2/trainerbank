@@ -25,11 +25,16 @@ npx playwright install chromium-headless-shell   # once per machine
 ```
 
 Then a plain node script with `chromium.launch()` against
-`http://localhost:5173/`. Useful selectors (Phase 0 debug screen):
+`http://localhost:5173/`. Useful selectors:
 
-- `tr.clickable` — club rows; click one to reveal the squad table
-- `h3:has-text('Squad')` — squad panel heading
-- `input` + `button` — seed field and Generate button
+- `button.tab` — Season/World tab switch (avoid `:has-text('World')`, it also
+  matches the "New world" button)
+- `.status` — season/matchday indicator on the Season screen
+- `button:has-text('Play matchday')` / `('Play season')` — replaced by
+  `('Start next season')` once the season is finished
+- `.result-line` — matchday results; `p:has-text('won the title')` — history
+- World tab: `tr.clickable` club rows → `h3:has-text('Squad')` squad panel
+- `input` + `button:has-text('New world')` — seed field / regenerate
 
 Worth checking every time: same seed twice → identical world (determinism is
 a core invariant); page has no console/pageerror output.

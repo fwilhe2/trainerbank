@@ -1,3 +1,3 @@
-import { renderDebugScreen } from "./ui/debug";
+import { renderApp } from "./ui/app";
 
-renderDebugScreen(document.getElementById("app")!);
+renderApp(document.getElementById("app")!);
