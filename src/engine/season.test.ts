@@ -4,7 +4,9 @@ import {
   advanceToNextSeason,
   leagueTable,
   newGame,
+  nextManagedFixture,
   playRestOfSeason,
+  playRound,
   seasonFinished,
   PROMOTION_SPOTS,
 } from "./season";
@@ -102,6 +104,37 @@ describe("season loop", () => {
       championEdge += (strengths.get(state.history[0]!.champion) ?? avg) - avg;
     }
     expect(championEdge / seeds.length).toBeGreaterThan(2);
+  });
+
+  it("uses the interactive result for the managed fixture", () => {
+    const state = newGame(generateWorld("managed"));
+    state.managedClubId = state.world.leagues[0]!.clubs[0]!.id;
+
+    const managed = nextManagedFixture(state);
+    expect(managed).not.toBeNull();
+    const { leagueIndex, fixture } = managed!;
+
+    playRound(state, {
+      ...fixture,
+      homeGoals: 7,
+      awayGoals: 7, // scoreline no simulation would produce
+    });
+
+    const recorded = state.leagues[leagueIndex]!.results.find(
+      (r) => r.homeId === fixture.homeId && r.awayId === fixture.awayId,
+    );
+    expect(recorded).toMatchObject({ homeGoals: 7, awayGoals: 7 });
+    // The rest of the round was still simulated.
+    const roundResults = state.leagues[leagueIndex]!.results.filter(
+      (r) => r.round === fixture.round,
+    );
+    expect(roundResults).toHaveLength(9);
+    expect(state.round).toBe(2);
+  });
+
+  it("reports no managed fixture for spectators", () => {
+    const state = newGame(generateWorld("spectator"));
+    expect(nextManagedFixture(state)).toBeNull();
   });
 
   it("survives many seasons without corrupting state", () => {

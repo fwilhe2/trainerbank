@@ -3,8 +3,12 @@ import { squadStrength, type Club } from "../../engine/club";
 import { h } from "../dom";
 import { clubLabel, squadTable } from "../components";
 
-/** World inspector: browse every generated club and squad. */
-export function renderWorldScreen(world: World): HTMLElement {
+/** World inspector: browse every generated club and squad, pick one to manage. */
+export function renderWorldScreen(
+  world: World,
+  managedClubId: number | null,
+  onManage: (clubId: number | null) => void,
+): HTMLElement {
   const container = h("div", {});
   let selectedClub: Club | null = null;
 
@@ -52,8 +56,15 @@ export function renderWorldScreen(world: World): HTMLElement {
         clubTable(league.clubs),
       ]),
       ...(selectedClub
-        ? [h("h3", {}, `Squad — ${selectedClub.name}`), squadTable(selectedClub)]
-        : [h("p", { class: "dim" }, "Click a club to inspect its squad.")]),
+        ? [
+            h("h3", {}, `Squad — ${selectedClub.name}`),
+            selectedClub.id === managedClubId
+              ? h("button", { onClick: () => onManage(null) }, "Stop managing this club")
+              : h("button", { class: "primary", onClick: () => onManage(selectedClub!.id) },
+                  `Manage ${selectedClub.name}`),
+            squadTable(selectedClub),
+          ]
+        : [h("p", { class: "dim" }, "Click a club to inspect its squad — and take charge of it.")]),
     );
   }
 

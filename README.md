@@ -16,8 +16,10 @@ npm test        # engine test suite
 npm run build   # typecheck + production build to dist/
 ```
 
-Current state: **Phase 1** — spectator mode. Deterministic world generation
-(seeded RNG, fictional names, clubs with full squads), double round-robin
-fixtures, Poisson-based instant results, league tables, and a season loop with
-promotion/relegation and champions history. Play matchday by matchday or
-simulate whole seasons from the browser.
+Current state: **Phase 2** — the interactive match. Pick a club to manage,
+set your formation, tactic and starting XI, then play your fixtures live: a
+minute-by-minute text ticker with pause/speed control, tactic changes and up
+to three substitutions mid-match. Yellow/red cards, fatigue, home advantage
+and out-of-position penalties all feed the simulation; every other match in
+the league is simulated instantly around yours. Spectator mode (Phase 1)
+still works — quick-sim any matchday or whole seasons.

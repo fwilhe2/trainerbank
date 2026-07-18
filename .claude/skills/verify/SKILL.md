@@ -33,8 +33,16 @@ Then a plain node script with `chromium.launch()` against
 - `button:has-text('Play matchday')` / `('Play season')` — replaced by
   `('Start next season')` once the season is finished
 - `.result-line` — matchday results; `p:has-text('won the title')` — history
-- World tab: `tr.clickable` club rows → `h3:has-text('Squad')` squad panel
+- World tab: `tr.clickable` club rows → `h3:has-text('Squad')` squad panel,
+  then `button:has-text('Manage ')` to take charge of the club
 - `input` + `button:has-text('New world')` — seed field / regenerate
+- Managed matchday: `button:has-text('Play match vs')` opens lineup setup
+  (first `select` = formation, starters table rows clickable to swap with
+  bench), `button:has-text('Kick off')` starts the live match
+- Live match: `.score`, `.score-minute`, `.ev` feed lines; speed buttons
+  `⏸ Pause / ▶ Play / ⏩ Fast / ⏭ Skip to end`; while paused a sub panel
+  appears (`button:has-text('Substitute')`); `button:has-text('Continue')`
+  after full-time records the result
 
 Worth checking every time: same seed twice → identical world (determinism is
 a core invariant); page has no console/pageerror output.

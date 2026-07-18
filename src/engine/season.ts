@@ -27,6 +27,8 @@ export interface GameState {
   round: number;
   leagues: LeagueSeason[];
   history: SeasonRecord[];
+  /** Club the user manages; null = pure spectator. */
+  managedClubId: number | null;
 }
 
 /**
@@ -44,6 +46,7 @@ export function newGame(world: World): GameState {
     round: 1,
     leagues: [],
     history: [],
+    managedClubId: null,
   };
   startSeason(state);
   return state;
@@ -76,12 +79,24 @@ function clubById(state: GameState, id: number): Club {
   throw new Error(`unknown club id ${id}`);
 }
 
-/** Simulate the next matchday in every league. No-op once the season is over. */
-export function playRound(state: GameState): void {
+/**
+ * Simulate the next matchday in every league. No-op once the season is over.
+ * If `managedResult` is given (from the interactive match), it is recorded
+ * for its fixture instead of simulating that game.
+ */
+export function playRound(state: GameState, managedResult?: MatchResult): void {
   if (seasonFinished(state)) return;
   const rng = roundRng(state, `r${state.round}`);
   for (const leagueSeason of state.leagues) {
     for (const fixture of fixturesForRound(leagueSeason.fixtures, state.round)) {
+      if (
+        managedResult &&
+        fixture.homeId === managedResult.homeId &&
+        fixture.awayId === managedResult.awayId
+      ) {
+        leagueSeason.results.push(managedResult);
+        continue;
+      }
       const score = simulateInstant(
         rng,
         squadStrength(clubById(state, fixture.homeId)),
@@ -92,6 +107,27 @@ export function playRound(state: GameState): void {
   }
   state.round++;
 }
+
+/** The managed club's fixture on the current matchday, if any. */
+export function nextManagedFixture(
+  state: GameState,
+): { leagueIndex: number; fixture: Fixture } | null {
+  if (state.managedClubId == null || seasonFinished(state)) return null;
+  for (let i = 0; i < state.leagues.length; i++) {
+    const fixture = fixturesForRound(state.leagues[i]!.fixtures, state.round).find(
+      (f) => f.homeId === state.managedClubId || f.awayId === state.managedClubId,
+    );
+    if (fixture) return { leagueIndex: i, fixture };
+  }
+  return null;
+}
+
+/** Independent rng stream for the interactive match of the current round. */
+export function managedMatchRng(state: GameState): Rng {
+  return roundRng(state, `r${state.round}:live`);
+}
+
+export { clubById };
 
 /** Play every remaining matchday; the season then waits to be concluded. */
 export function playRestOfSeason(state: GameState): void {

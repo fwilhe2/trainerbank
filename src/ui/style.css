@@ -116,6 +116,90 @@ td {
   text-align: center;
 }
 
+.managed td:nth-child(2) {
+  font-weight: 600;
+}
+
+.selected {
+  outline: 2px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.warn {
+  color: #ef6c00;
+}
+
+.primary {
+  font-weight: 600;
+}
+
+select {
+  font: inherit;
+  padding: 0.3rem 0.4rem;
+}
+
+.scoreboard {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 1.3rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.score-club {
+  flex: 1;
+  text-align: right;
+}
+
+.score-away {
+  text-align: left;
+}
+
+.score {
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-minute {
+  min-width: 3rem;
+}
+
+.feed {
+  margin-top: 1rem;
+  max-height: 24rem;
+  overflow-y: auto;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.ev {
+  padding: 0.1rem 0;
+}
+
+.ev-goal-own {
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.ev-goal-opp {
+  font-weight: 700;
+  color: #c62828;
+}
+
+.ev-red {
+  color: #c62828;
+}
+
+.ev-yellow {
+  color: #b58900;
+}
+
+.ev-break {
+  font-weight: 600;
+  margin: 0.3rem 0;
+}
+
 .zone-down {
   background: color-mix(in srgb, #c62828 12%, transparent);
 }

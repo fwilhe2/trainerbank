@@ -1,7 +1,9 @@
 import type { Club } from "../../engine/club";
+import type { Fixture } from "../../engine/fixtures";
 import {
   advanceToNextSeason,
   leagueTable,
+  nextManagedFixture,
   playRestOfSeason,
   playRound,
   resultsForRound,
@@ -14,8 +16,12 @@ import { goalDifference, type TableRow } from "../../engine/table";
 import { h } from "../dom";
 import { clubLabel } from "../components";
 
-/** Spectator mode: advance matchdays and watch the tables move. */
-export function renderSeasonScreen(state: GameState, rerender: () => void): HTMLElement {
+/** Season hub: advance matchdays, launch the live match, watch the tables. */
+export function renderSeasonScreen(
+  state: GameState,
+  rerender: () => void,
+  onPlayMatch: (launch: { leagueIndex: number; fixture: Fixture }) => void,
+): HTMLElement {
   const rounds = totalRounds(state);
   const lastPlayed = state.round - 1;
 
@@ -38,7 +44,11 @@ export function renderSeasonScreen(state: GameState, rerender: () => void): HTML
     const rows = table.map((row: TableRow, i) =>
       h(
         "tr",
-        { class: zoneClass(i + 1) },
+        {
+          class: `${zoneClass(i + 1)} ${
+            row.clubId === state.managedClubId ? "managed" : ""
+          }`,
+        },
         h("td", { class: "num dim" }, String(i + 1)),
         h("td", {}, clubLabel(clubById(row.clubId))),
         h("td", { class: "num" }, String(row.played)),
@@ -119,16 +129,29 @@ export function renderSeasonScreen(state: GameState, rerender: () => void): HTML
       ? `Season ${state.season} — not started`
       : `Season ${state.season} — matchday ${lastPlayed}/${rounds}`;
 
+  const managed = nextManagedFixture(state);
   const controls = finished
     ? [
         h("button", {
           onClick: () => { advanceToNextSeason(state); rerender(); },
         }, "Start next season"),
       ]
-    : [
-        h("button", { onClick: () => { playRound(state); rerender(); } }, "Play matchday"),
-        h("button", { onClick: () => { playRestOfSeason(state); rerender(); } }, "Play season"),
-      ];
+    : managed
+      ? [
+          h("button", { class: "primary", onClick: () => onPlayMatch(managed) },
+            `Play match vs ${clubById(
+              managed.fixture.homeId === state.managedClubId
+                ? managed.fixture.awayId
+                : managed.fixture.homeId,
+            ).name}`,
+          ),
+          h("button", { onClick: () => { playRound(state); rerender(); } }, "Quick sim matchday"),
+          h("button", { onClick: () => { playRestOfSeason(state); rerender(); } }, "Sim season"),
+        ]
+      : [
+          h("button", { onClick: () => { playRound(state); rerender(); } }, "Play matchday"),
+          h("button", { onClick: () => { playRestOfSeason(state); rerender(); } }, "Play season"),
+        ];
 
   return h(
     "div",
