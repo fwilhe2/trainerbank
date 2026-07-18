@@ -69,7 +69,7 @@ describe("Rng", () => {
   });
 
   it("hashString is stable", () => {
-    expect(hashString("fumaga")).toBe(hashString("fumaga"));
+    expect(hashString("trainerbank")).toBe(hashString("trainerbank"));
     expect(hashString("a")).not.toBe(hashString("b"));
   });
 });

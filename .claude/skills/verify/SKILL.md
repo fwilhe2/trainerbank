@@ -1,9 +1,9 @@
 ---
 name: verify
-description: How to build, launch, and drive Fumaga for runtime verification.
+description: How to build, launch, and drive Trainerbank for runtime verification.
 ---
 
-# Verifying Fumaga
+# Verifying Trainerbank
 
 Browser-based game, no backend. Surface = the page served by Vite.
 

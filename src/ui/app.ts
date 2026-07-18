@@ -15,14 +15,14 @@ interface MatchLaunch {
 }
 
 export function renderApp(root: HTMLElement): void {
-  let state: GameState = newGame(generateWorld("fumaga"));
+  let state: GameState = newGame(generateWorld("trainerbank"));
   let tab: Tab = "season";
   let activeMatch: MatchLaunch | null = null;
 
   const seedInput = h("input", { value: state.world.seed, placeholder: "seed" });
 
   function newWorld(): void {
-    state = newGame(generateWorld(seedInput.value || "fumaga"));
+    state = newGame(generateWorld(seedInput.value || "trainerbank"));
     activeMatch = null;
     render();
   }
@@ -57,7 +57,7 @@ export function renderApp(root: HTMLElement): void {
     if (activeMatch) {
       // The match takes over the screen; no navigation until it's finished.
       root.replaceChildren(
-        h("header", {}, h("h1", {}, "Fumaga")),
+        h("header", {}, h("h1", {}, "Trainerbank")),
         renderMatchScreen(state, activeMatch, finishMatch),
       );
       return;
@@ -70,7 +70,7 @@ export function renderApp(root: HTMLElement): void {
 
     root.replaceChildren(
       h("header", {},
-        h("h1", {}, "Fumaga"),
+        h("h1", {}, "Trainerbank"),
         h("div", { class: "controls" },
           seedInput,
           h("button", { onClick: newWorld }, "New world"),

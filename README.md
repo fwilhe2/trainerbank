@@ -1,4 +1,4 @@
-# Football Manager Game
+# Trainerbank
 
 A browser-based football management simulation: run the whole club — squad,
 tactics, transfers, tickets, stadium — with matches played out as live text

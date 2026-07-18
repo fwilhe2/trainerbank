@@ -1,4 +1,4 @@
-# Fumaga — Football Manager Game: Build Plan
+# Trainerbank — Build Plan
 
 A single-player football management simulation in the spirit of the classic German
 manager games of the late 90s: you run a club, not just the squad — tickets,
@@ -19,7 +19,7 @@ So, from day one:
 | Real club names, crests, kits | Fictional clubs with generated names, colors, crests |
 | Real league/competition names (these are trademarks) | Fictional leagues ("National League", "Premier Division", or invented names) |
 | Real sponsor brands | Invented sponsor companies |
-| Any prior game's title, logo, UI art, screenshots, sounds, text | Original name ("Fumaga"), original art and copy |
+| Any prior game's title, logo, UI art, screenshots, sounds, text | Original name ("Trainerbank"), original art and copy |
 | Cloning a specific game's distinctive visual layout pixel-for-pixel | Same *genre conventions* (menus, tables, text commentary) with our own design |
 
 Notes:
